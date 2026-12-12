@@ -34,6 +34,12 @@ jobs:
       - name: Sync Android
         run: npx cap sync android
 
+      - name: Generate custom launcher icon
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pillow cairosvg
+          python scripts/generate_android_icon.py assets/app-icon.svg
+
       - name: Build APK
         working-directory: android
         run: |
