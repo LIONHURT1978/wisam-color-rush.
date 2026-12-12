@@ -1,0 +1,8 @@
+{
+  "appId": "com.wisamgames.colorrush",
+  "appName": "WISAM COLOR RUSH",
+  "webDir": ".",
+  "server": {
+    "androidScheme": "https"
+  }
+}
