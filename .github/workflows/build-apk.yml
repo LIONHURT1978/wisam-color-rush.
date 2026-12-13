@@ -5,6 +5,9 @@ on:
   push:
     branches: [ main ]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -46,9 +49,26 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload APK
+      - name: Prepare direct-download APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk WISAM-COLOR-RUSH.apk
+
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: WISAM-COLOR-RUSH-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: WISAM-COLOR-RUSH.apk
           retention-days: 30
+
+      - name: Publish APK release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: WISAM COLOR RUSH - Latest Android APK
+          body: |
+            Latest Android APK for WISAM COLOR RUSH.
+            Download WISAM-COLOR-RUSH.apk below.
+          files: WISAM-COLOR-RUSH.apk
+          overwrite_files: true
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
